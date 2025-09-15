@@ -1,40 +1,314 @@
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-		<title>reveal.js</title>
+<head>
+	<meta charset="utf-8">
 
-		<link rel="stylesheet" href="dist/reset.css">
-		<link rel="stylesheet" href="dist/reveal.css">
-		<link rel="stylesheet" href="dist/theme/black.css">
+	<title>RGPD</title>
 
-		<!-- Theme used for syntax highlighted code -->
-		<link rel="stylesheet" href="plugin/highlight/monokai.css">
-	</head>
-	<body>
-		<div class="reveal">
-			<div class="slides">
-				<section>Slide 1</section>
-				<section>Slide 2</section>
-			</div>
-		</div>
+	<meta name="description" content="A framework for easily creating beautiful presentations using HTML">
+	<meta name="author" content="Hakim El Hattab">
 
-		<script src="dist/reveal.js"></script>
-		<script src="plugin/notes/notes.js"></script>
-		<script src="plugin/markdown/markdown.js"></script>
-		<script src="plugin/highlight/highlight.js"></script>
-		<script>
-			// More info about initialization & config:
-			// - https://revealjs.com/initialization/
-			// - https://revealjs.com/config/
-			Reveal.initialize({
-				hash: true,
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-				// Learn about plugins: https://revealjs.com/plugins/
-				plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-			});
-		</script>
-	</body>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<link rel="stylesheet" href="dist/reset.css">
+	<link rel="stylesheet" href="dist/reveal.css">
+	<link rel="stylesheet" href="dist/theme/black.css" id="theme">
+
+	<!-- Theme used for syntax highlighting of code -->
+	<link rel="stylesheet" href="plugin/highlight/monokai.css">
+</head>
+
+<body>
+
+<div class="reveal">
+	<div class="slides">
+		<!-- Slides are separated by regexp matching newline + three dashes + newline, vertical slides identical but two dashes -->
+		<section data-markdown data-separator="^\n---\n$" data-separator-vertical="^\n--\n$">
+			<textarea data-template>
+				# Aspects juridiques
+
+				## Conformité RGPD en communication numérique
+
+				### Master 1 CAWEB
+
+				#### Pauline Gilg / pgilg@unistra.fr
+
+				---
+
+				## Introduction & contexte
+
+				---
+
+				### Pourquoi parle-t-on de protection des données ? 🤔
+
+				- Explosion des usages numériques : réseaux sociaux, e-commerce, applications mobiles
+				- Collecte massive d’informations : navigation, localisation, préférences, interactions
+				- Les données sont devenues une **ressource économique stratégique**
+				  → "les données sont le nouveau pétrole"
+
+				---
+
+				### Affaires marquantes 👩‍⚖️
+
+				- **Cambridge Analytica (2018)** : exploitation de données Facebook à des fins politiques
+				- Fuites massives : LinkedIn, Yahoo, Doctolib…
+				- Sanctions de la **CNIL** contre Google, Meta, Amazon, etc.
+				- Impact : perte de confiance, atteinte à l’image, amendes lourdes
+
+				---
+
+				### Le RGPD en bref ⚖️
+
+				- RGPD = **Règlement Général sur la Protection des Données** (au masculin)
+				- Entrée en application : 25 mai 2018
+				- Règlement européen (applicable dans tous les pays de l’UE)
+				- Objectifs :
+				  - Renforcer les droits des citoyens
+				  - Responsabiliser les entreprises et organisations
+				  - Harmoniser la réglementation en Europe
+
+				---
+
+				## Enjeux pour la communication numérique et le développement web
+
+				---
+
+				### Communicants et marketeurs **en première ligne** 👩‍💼
+
+				- Collecte et gestion des emails, newsletters, bases de contacts
+				- Publicité ciblée et campagnes sur les réseaux sociaux
+				- Formulaires web, cookies, pixels publicitaires
+				- Objectif : **transparence = confiance + fidélisation**
+
+				---
+
+				### Développeurs web **en soutien stratégique** 🧑‍💻
+
+				- Conçoivent et sécurisent sites et applications conformes (*privacy by design*)
+				- Implémentent formulaires et consentements clairs
+				- Gèrent cookies, traceurs et outils tiers conformes
+				- Permettent aux utilisateurs d’exercer leurs droits (accès, modification, suppression)
+				- Assurent la sécurité et l’intégrité des données
+
+				---
+
+				### Enjeux communs 🤝
+
+				- **Responsabilité partagée** : communicants, développeurs et DPO (*Data Protection Officer*) doivent collaborer
+				- **Risque juridique et réputationnel** : sanctions CNIL, perte de confiance
+				- Opportunité : valoriser la vie privée des utilisateurs et renforcer l’image de marque
+
+				---
+
+				## Objectifs du cours 🎯
+
+				À l’issue de ce cours, vous saurez :
+				1. Identifier ce qu’est une donnée personnelle
+				2. Comprendre les principes et obligations du RGPD
+				3. Reconnaître les situations à risque dans vos projets web et communication numérique
+				4. Adopter de bonnes pratiques pour être conforme
+
+				---
+
+				## Notions fondamentales du RGPD
+
+				---
+
+				### Définir les données personnelles 📖
+
+				- **Donnée personnelle** : information identifiant une personne directement ou indirectement
+				  - Nom, prénom, email, adresse postale...
+				  - Adresse IP, localisation, identifiant client...
+				- **Donnée sensible** : santé, religion, orientation sexuelle, données biométriques, opinions politiques
+
+				---
+
+				### Champ d'application du RGPD 🗺️
+
+				Le RGPD s’applique à tout traitement de données personnelles effectué par :
+
+				- **Des organismes établis dans l’UE**, quel que soit le lieu du traitement
+				- **Des organismes établis hors de l’UE** qui proposent des biens ou services à des personnes dans l'UE ou analysent leur comportement
+
+				--
+
+				#### Exemples concrets :
+
+				- Un site français qui collecte des emails via un formulaire
+				- Une entreprise américaine qui analyse le comportement des utilisateurs européens via des cookies
+
+				Même si le traitement a lieu hors de l’UE, le RGPD peut s’appliquer si les données concernent des résidents européens. ⚠️
+
+				---
+
+				### Les acteurs 👥
+
+				- **Responsable de traitement** : définit les finalités et moyens (ex. une entreprise cliente)
+				- **Sous-traitant** : agit pour le compte du responsable (ex. une agence digitale, un prestataire emailing)
+				- **DPO (*Data Protection Officer*, Délégué à la Protection des Données)** : conseille et sensibilise
+				- **Personnes concernées** : utilisateurs, clients, prospects → ceux dont les données sont traitées
+
+				---
+
+				### Principes clés du RGPD 🗝️
+
+				- **Finalité** : objectif précis et légitime pour chaque collecte
+				- **Base légale** : justifier légitimement le traitement des données
+				- **Minimisation** : ne collecter que ce qui est nécessaire
+				- **Transparence** : informer clairement les personnes
+				- **Sécurité** : protéger les données (mots de passe, chiffrement, accès limités)
+				- **Responsabilisation** : être capable de démontrer sa conformité
+
+				--
+
+				### Bases légales du RGPD
+
+				- **Consentement** : accord de la personne concernée
+				- **Contrat** : nécessité pour la gestion d'un contrat (par exemple, commande en ligne)
+				- **Obligation légale** : respect d'une obligation légale à laquelle le responsable est soumis
+				- **Intérêt vital** : protection de la vie de la personne concernée
+				- **Intérêt public** : exercice de l'autorité publique ou mission d'intérêt public
+				- **Intérêt légitime** : intérêt légitime poursuivi par le responsable ou un tiers
+
+				--
+
+				**Attention** ⚠️  : Le consentement doit être **libre, éclairé, spécifique et univoque**. Il peut être retiré à tout moment.
+
+				---
+
+				###  Les droits des personnes 🛡️
+
+				- **Droit d’accès** : savoir quelles données sont détenues
+				- **Droit de rectification** : corriger ou compléter une donnée inexacte
+				- **Droit d’effacement** ("droit à l’oubli")
+				- **Droit à la portabilité** : récupérer ses données dans un format réutilisable
+				- **Droit d’opposition** : s’opposer au traitement de ses données (peut être exercé à tout moment)
+				- **Droit à la limitation du traitement** : geler l’utilisation de ses données dans l’attente de pouvoir exercer pleinement ses droits
+
+				---
+
+				## Application au web et à la communication numérique
+
+				---
+
+				### Cas typiques 📑
+
+				- **Formulaires** : demander uniquement les données nécessaires, case de consentement claire
+				- **Emailing / Newsletter** : double opt-in, lien de désinscription visible
+				- **Cookies & traceurs** : consentement explicite, pas de cases pré-cochées
+				- **Réseaux sociaux** : pixels Meta/LinkedIn → responsabilités partagées entre annonceur et propriétaire du site
+				- **Outils tiers** : Google Analytics, Mailchimp... → vérifier leur conformité RGPD
+
+				---
+
+				### Bonnes pratiques 👍
+
+				- Rédiger une **politique de confidentialité** claire et accessible
+				- Demander et respecter le **consentement**
+				- Tenir un **registre des traitements**
+				- Privilégier des outils conformes (Matomo, Sendinblue, ...)
+				- Limiter les durées de conservation (ex. 3 ans pour les prospects inactifs)
+
+				---
+
+				### Erreurs fréquentes ⛔
+
+				- Acheter des bases d’emails → **illégal**
+				- Envoyer des newsletters sans consentement explicite
+				- Utiliser des bannières cookies trompeuses
+				- Collecter plus de données que nécessaire
+				- Conserver des données trop longtemps
+
+				---
+
+				## Atelier pratique
+
+				---
+
+				## Cas fictif 🧪
+
+				- Une marque de cosmétiques bio lance son site web
+				- Collecte d’emails pour newsletter
+				- Tracking via Meta Ads
+				- Formulaire de contact
+				- Blog avec commentaires
+
+				---
+
+				## Travail en groupe 🙋‍♀️
+
+				1. Identifier les données collectées
+				   (emails, IP, préférences, données de navigation ?)
+				2. Évaluer les risques
+				   (fuite, usage abusif, manque de transparence ?)
+				3. Proposer des solutions de conformité
+				   (mentions claires, bannière cookies, double opt-in, sécurisation ?)
+
+				---
+
+				## Conclusion
+
+				---
+
+				### Synthèse 🧠
+
+				- Le RGPD n'est pas une contrainte, mais une **opportunité** :
+				  - Transparence → confiance → fidélisation
+				- **Responsabilité** partagée entre annonceurs, communicants, développeurs
+				- La conformité = un **avantage concurrentiel**
+
+				---
+
+				### Sanctions possibles 👮‍♀️
+
+				- Jusqu’à **20 millions €** ou **4% du chiffre d’affaires mondial**
+				- Risques réputationnels : perte de confiance, bad buzz médiatique
+
+				---
+
+				### Ressources utiles 🔗
+
+				- **CNIL** : guides pratiques, modèles, FAQ
+				- **Outils** :
+				  - Analytics : Matomo, Plausible
+				  - Cookies : Axeptio, Tarte au citron
+				  - Emailing : Sendinblue
+				- **Concept clé** : intégrer le RGPD dès la conception (*privacy by design*)
+
+				---
+
+				### Questions & échanges 💬
+
+				- Quelles mauvaises pratiques avez-vous déjà rencontrées ?
+				- Selon vous, RGPD = contrainte ou opportunité ?
+				- Que changerez-vous dans vos futurs projets ?
+
+			</textarea>
+		</section>
+
+	</div>
+
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/markdown/markdown.js"></script>
+<script src="plugin/highlight/highlight.js"></script>
+<script>
+	// More info about initialization & config:
+	// - https://revealjs.com/initialization/
+	// - https://revealjs.com/config/
+	Reveal.initialize({
+		hash: true,
+
+		// Learn about plugins: https://revealjs.com/plugins/
+		plugins: [RevealMarkdown, RevealHighlight, RevealNotes]
+	});
+</script>
+
+</body>
 </html>
