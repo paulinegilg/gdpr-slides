@@ -1,35 +1,19 @@
 <!doctype html>
-<html lang="en">
-
+<html>
 <head>
-	<meta charset="utf-8">
-
-	<title>RGPD</title>
-
-	<meta name="description" content="A framework for easily creating beautiful presentations using HTML">
-	<meta name="author" content="Hakim El Hattab">
-
-	<meta name="apple-mobile-web-app-capable" content="yes">
-	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-	<link rel="stylesheet" href="dist/reset.css">
-	<link rel="stylesheet" href="dist/reveal.css">
-	<link rel="stylesheet" href="dist/theme/black.css" id="theme">
-
-	<!-- Theme used for syntax highlighting of code -->
-	<link rel="stylesheet" href="plugin/highlight/monokai.css">
+    <meta charset="utf-8">
+    <title>Aspects juridiques - Conformité RGPD en communication numérique</title>
+    <link href="https://unpkg.com/reveal.js/dist/reveal.css" rel="stylesheet">
+    <link href="https://unpkg.com/reveal.js/dist/theme/black.css" id="theme" rel="stylesheet">
+    <link href="https://unpkg.com/reveal.js@4.5.0/plugin/highlight/monokai.css" rel="stylesheet">
 </head>
-
 <body>
-
 <div class="reveal">
-	<div class="slides">
-		<!-- Slides are separated by regexp matching newline + three dashes + newline, vertical slides identical but two dashes -->
-		<section data-markdown data-separator="^\n---\n$" data-separator-vertical="^\n--\n$">
+    <div class="slides">
+        <!-- Slides are separated by regexp matching newline + three dashes + newline, vertical slides identical but two dashes -->
+        <section data-markdown data-separator="^\n---\n$" data-separator-vertical="^\n--\n$">
 			<textarea data-template>
-				# Aspects juridiques
+                # Aspects juridiques
 
 				## Conformité RGPD en communication numérique
 
@@ -287,28 +271,19 @@
 				- Selon vous, RGPD = contrainte ou opportunité ?
 				- Que changerez-vous dans vos futurs projets ?
 
-			</textarea>
-		</section>
-
-	</div>
-
+		  	</textarea>
+        </section>
+    </div>
 </div>
 
-<script src="dist/reveal.js"></script>
-<script src="plugin/notes/notes.js"></script>
-<script src="plugin/markdown/markdown.js"></script>
-<script src="plugin/highlight/highlight.js"></script>
+<script src="https://unpkg.com/reveal.js/dist/reveal.js"></script>
+<script src="https://unpkg.com/reveal.js/plugin/markdown/markdown.js"></script>
+<script src="https://unpkg.com/reveal.js/plugin/notes/notes.js"></script>
+<script src="https://unpkg.com/reveal.js/plugin/highlight/highlight.js"></script>
 <script>
-	// More info about initialization & config:
-	// - https://revealjs.com/initialization/
-	// - https://revealjs.com/config/
-	Reveal.initialize({
-		hash: true,
-
-		// Learn about plugins: https://revealjs.com/plugins/
-		plugins: [RevealMarkdown, RevealHighlight, RevealNotes]
-	});
+    Reveal.initialize({
+        plugins: [RevealMarkdown, RevealHighlight, RevealNotes]
+    });
 </script>
-
 </body>
 </html>
